@@ -1,0 +1,17 @@
+{
+	"schemaVersion": 1,
+	"id": "rellenar-objetos-en-la-mano",
+	"version": "${version}",
+	"name": "Rellenar objetos en la mano",
+	"description": "Rellena el stack de la mano hasta 64 con unidades iguales del inventario: al colocar bloques (tambien con el clic derecho mantenido) y al elegir un objeto con la ruleta.",
+	"environment": "client",
+	"entrypoints": {
+		"client": ["com.insti.rellenar.RellenarObjetosMod"]
+	},
+	"mixins": ["rellenar-objetos-en-la-mano.mixins.json"],
+	"depends": {
+		"minecraft": "~1.21.1",
+		"fabricloader": ">=0.16.0",
+		"java": ">=21"
+	}
+}
