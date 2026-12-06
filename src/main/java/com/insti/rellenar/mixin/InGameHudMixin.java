@@ -44,7 +44,7 @@ public abstract class InGameHudMixin {
 		context.getMatrices().push();
 		context.getMatrices().scale(0.5f, 0.5f, 1.0f);
 		int sx = (slotX + 20) * 2 - tr.getWidth(txt) - 2;
-		int sy = (slotY + 1) * 2;
+		int sy = (slotY + 6) * 2;
 		context.drawText(tr, txt, sx, sy, color, true);
 		context.getMatrices().pop();
 	}

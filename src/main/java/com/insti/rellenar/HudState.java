@@ -11,7 +11,7 @@ public final class HudState {
 	public static void mostrar(int slot, int stacks) {
 		HudState.slot = slot;
 		HudState.stacks = stacks;
-		HudState.expira = System.currentTimeMillis() + 10_000;
+		HudState.expira = System.currentTimeMillis() + 5_000;
 	}
 
 	public static boolean activo() {

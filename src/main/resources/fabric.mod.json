@@ -3,7 +3,7 @@
 	"id": "rellenar-objetos-en-la-mano",
 	"version": "${version}",
 	"name": "Rellenar objetos en la mano",
-	"description": "Al pulsar la ruleta del raton sobre un objeto, rellena el stack de la mano hasta 64 con unidades iguales del inventario y muestra 10 segundos cuantos stacks quedan.",
+	"description": "Al pulsar la ruleta del raton sobre un objeto, rellena el stack de la mano hasta 64 con unidades iguales del inventario y muestra 5 segundos cuantos stacks quedan.",
 	"environment": "client",
 	"entrypoints": {
 		"client": ["com.insti.rellenar.RellenarObjetosMod"]
