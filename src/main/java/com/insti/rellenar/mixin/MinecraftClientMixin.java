@@ -13,22 +13,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class MinecraftClientMixin {
 
 	/**
-	 * doItemUse se ejecuta en cada tick mientras se mantiene el clic derecho:
-	 * cubre tanto la colocacion continua como los clics sueltos.
-	 */
-	@Inject(method = "doItemUse", at = @At("RETURN"))
-	private void rellenar$trasUsar(CallbackInfo ci) {
-		ClientPlayerEntity player = ((MinecraftClient) (Object) this).player;
-		if (player == null) {
-			return;
-		}
-		Relleno.rellenarMano(player, Hand.MAIN_HAND);
-		Relleno.rellenarMano(player, Hand.OFF_HAND);
-	}
-
-	/**
 	 * doItemPick es el clic central (ruleta): tras elegir el objeto,
-	 * se rellena la mano hasta 64 con los del inventario.
+	 * si el stack de la mano quedo incompleto, se rellena hasta 64
+	 * con unidades iguales del inventario. Al colocar bloques el stack
+	 * se gasta con normalidad; el relleno solo ocurre con la ruleta.
 	 */
 	@Inject(method = "doItemPick", at = @At("RETURN"))
 	private void rellenar$trasElegirObjeto(CallbackInfo ci) {

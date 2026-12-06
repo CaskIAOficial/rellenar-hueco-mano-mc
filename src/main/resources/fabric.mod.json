@@ -3,7 +3,7 @@
 	"id": "rellenar-objetos-en-la-mano",
 	"version": "${version}",
 	"name": "Rellenar objetos en la mano",
-	"description": "Rellena el stack de la mano hasta 64 con unidades iguales del inventario: al colocar bloques (tambien con el clic derecho mantenido) y al elegir un objeto con la ruleta.",
+	"description": "Al pulsar la ruleta del raton sobre un objeto, rellena el stack de la mano hasta 64 con unidades iguales del inventario.",
 	"environment": "client",
 	"entrypoints": {
 		"client": ["com.insti.rellenar.RellenarObjetosMod"]
