@@ -42,9 +42,10 @@ public abstract class InGameHudMixin {
 		int slotY = context.getScaledWindowHeight() - 22;
 
 		context.getMatrices().push();
+		context.getMatrices().translate(0.0f, 0.0f, 200.0f); // por encima del icono, como los contadores vanilla
 		context.getMatrices().scale(0.5f, 0.5f, 1.0f);
-		int sx = (slotX + 20) * 2 - tr.getWidth(txt) - 2;
-		int sy = (slotY + 6) * 2;
+		int sx = (slotX + 19) * 2 - tr.getWidth(txt) - 2;
+		int sy = (slotY + 3) * 2;
 		context.drawText(tr, txt, sx, sy, color, true);
 		context.getMatrices().pop();
 	}
