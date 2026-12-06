@@ -14,6 +14,7 @@ public final class Relleno {
 	/**
 	 * Si el stack de la mano no esta lleno, lo completa con stacks iguales
 	 * del inventario usando clicks de slot normales (los procesa el servidor).
+	 * Tras rellenar, muestra 10 segundos cuantos stacks quedan en el inventario.
 	 */
 	public static void rellenarMano(ClientPlayerEntity player, Hand hand) {
 		if (player == null || player.isCreative() || player.isSpectator()) {
@@ -30,16 +31,15 @@ public final class Relleno {
 		}
 
 		PlayerScreenHandler handler = player.playerScreenHandler;
-		// Solo con la pantalla de inventario normal (sin cofres ni menus abiertos)
 		if (player.currentScreenHandler != handler) {
 			return;
 		}
-		// No tocar nada si esta arrastrando un objeto con el cursor
 		if (!handler.getCursorStack().isEmpty()) {
 			return;
 		}
 
 		int handSlot = hand == Hand.MAIN_HAND ? 36 + player.getInventory().selectedSlot : 45;
+		boolean cambiado = false;
 
 		for (int i = 0; i < 36; i++) {
 			ItemStack nowHeld = player.getStackInHand(hand);
@@ -58,17 +58,29 @@ public final class Relleno {
 				continue;
 			}
 
-			// 1) Coger el stack del inventario (queda en el cursor)
 			client.interactionManager.clickSlot(handler.syncId, screenSlot, 0, SlotActionType.PICKUP, player);
-			// 2) Juntarlo con el de la mano (el sobrante queda en el cursor)
 			client.interactionManager.clickSlot(handler.syncId, handSlot, 0, SlotActionType.PICKUP, player);
-			// 3) Devolver el sobrante a su hueco
 			if (!handler.getCursorStack().isEmpty()) {
 				client.interactionManager.clickSlot(handler.syncId, screenSlot, 0, SlotActionType.PICKUP, player);
 			}
+			cambiado = true;
+		}
 
-			RellenarObjetosMod.LOGGER.info("[Rellenar objetos en la mano] Stack de la mano rellenado: ahora {} de {}",
-					player.getStackInHand(hand).getCount(), nowHeld.getMaxCount());
+		if (cambiado && hand == Hand.MAIN_HAND) {
+			ItemStack heldNow = player.getStackInHand(hand);
+			int stacks = 0;
+			for (int i = 0; i < 36; i++) {
+				int screenSlot = i < 9 ? 36 + i : i;
+				if (screenSlot == handSlot) {
+					continue;
+				}
+				ItemStack inv = player.getInventory().getStack(i);
+				if (!inv.isEmpty() && ItemStack.areItemsAndComponentsEqual(heldNow, inv)) {
+					stacks++; // Cuenta cada stack, completo o incompleto
+				}
+			}
+			HudState.mostrar(player.getInventory().selectedSlot, stacks);
+			RellenarObjetosMod.LOGGER.info("[Rellenar objetos en la mano] Rellenado; quedan {} stacks en el inventario.", stacks);
 		}
 	}
 }

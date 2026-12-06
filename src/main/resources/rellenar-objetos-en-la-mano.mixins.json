@@ -4,7 +4,8 @@
 	"package": "com.insti.rellenar.mixin",
 	"compatibilityLevel": "JAVA_21",
 	"client": [
-		"MinecraftClientMixin"
+		"MinecraftClientMixin",
+		"InGameHudMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
